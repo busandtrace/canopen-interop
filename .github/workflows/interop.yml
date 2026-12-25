@@ -20,6 +20,13 @@ jobs:
           path: vendor/CANopenEditor
           fetch-depth: 0
           persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: openSYDE/openSYDE
+          ref: 7bf726228cb07ddbae67ae53a5361f8bfc26412d
+          path: vendor/openSYDE
+          sparse-checkout: opensyde_tool/libs/opensyde_core
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
