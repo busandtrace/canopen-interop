@@ -1,0 +1,7 @@
+canopen==2.4.1
+dcf-tools==2.4.2
+empy==4.2.1
+packaging==26.4
+python-can==4.7.0
+PyYAML==6.0.5
+wrapt==2.5.2
