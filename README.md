@@ -16,6 +16,15 @@ It runs offline and sends no CAN frames. [View the matrix](#observations) or
 These results apply to the listed import paths. GUI behavior, CANopenNode
 firmware, the Lely C stack and device conformance require separate tests.
 
+## Vendor import plans
+
+[Prepare the vendor test pack](VENDORS.md) for Epec MultiTool Creator,
+B&R Automation Studio (software and NetX masters), STW openSYDE and CODESYS.
+The [research catalog](vendor-profiles.json) links each rule to its source
+or records the gap. These five import paths have no measured results yet.
+CI checks the plan and the CODESYS adapter with test doubles. A live run
+requires a Windows CODESYS installation and explicit execution.
+
 ## Reproduce on Linux
 
 Use Git, Python 3.12 with a UTF-8 environment and .NET SDK 10.0.101. Run from

@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CANopen importer research catalog",
+  "type": "object",
+  "required": ["$schema", "schema", "reviewed", "sources", "targets"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {"const": "./vendor-profiles.schema.json"},
+    "schema": {"const": 1},
+    "reviewed": {"type": "string", "format": "date"},
+    "sources": {
+      "type": "object", "minProperties": 1,
+      "propertyNames": {"$ref": "#/$defs/key"},
+      "additionalProperties": {
+        "type": "object", "required": ["kind", "url", "section"], "additionalProperties": false,
+        "properties": {
+          "kind": {"enum": ["manual", "community", "release", "product", "api"]},
+          "url": {"type": "string", "pattern": "^https://[^/ ]+/[^ ]+$"},
+          "section": {"$ref": "#/$defs/text"}
+        }
+      }
+    },
+    "targets": {
+      "type": "object", "minProperties": 1,
+      "propertyNames": {"$ref": "#/$defs/key"},
+      "additionalProperties": {
+        "type": "object", "required": ["vendor", "tool", "version", "path", "rules"],
+        "additionalProperties": false,
+        "properties": {
+          "vendor": {"$ref": "#/$defs/text"},
+          "tool": {"$ref": "#/$defs/text"},
+          "version": {"type": ["string", "null"], "minLength": 1},
+          "path": {"$ref": "#/$defs/text"},
+          "rules": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/rule"}}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "key": {"type": "string", "pattern": "^[a-z][a-z0-9-]*$"},
+    "text": {"type": "string", "pattern": "\\S"},
+    "rule": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "status", "formats", "when", "sources", "note"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[A-Z]+-[0-9]{3}$"},
+        "status": {"enum": ["documented", "reported", "unknown"]},
+        "formats": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"enum": ["eds", "dcf"]}},
+        "when": {"enum": ["all", "mapped-array"]},
+        "version": {"$ref": "#/$defs/text"},
+        "sources": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/key"}},
+        "note": {"$ref": "#/$defs/text"},
+        "setting": {"$ref": "#/$defs/text"},
+        "marker": {"type": "string", "pattern": "^;@[A-Z_]+$"}
+      },
+      "if": {"properties": {"status": {"const": "unknown"}}},
+      "then": {"properties": {"sources": {"maxItems": 0}}},
+      "else": {"properties": {"sources": {"minItems": 1}}}
+    }
+  }
+}

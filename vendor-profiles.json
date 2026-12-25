@@ -1,0 +1,146 @@
+{
+  "$schema": "./vendor-profiles.schema.json",
+  "schema": 1,
+  "reviewed": "2026-12-25",
+  "sources": {
+    "epec-import": {
+      "kind": "manual",
+      "url": "https://extranet.epec.fi/Public/Manuals/MultiToolWebhelp/ProjectTopics/7_3_Load_EDS_Load_DCF.htm",
+      "section": "Importing EDS / DCF / XDD / XDC / XML"
+    },
+    "epec-mapping": {
+      "kind": "manual",
+      "url": "https://extranet.epec.fi/Public/Manuals/MultiToolWebhelp/ProjectTopics/topic200094.htm",
+      "section": "Troubleshooting incorrect TPDO or RPDO mappings after EDS import"
+    },
+    "br-guide": {
+      "kind": "community",
+      "url": "https://community.br-automation.com/t/how-to-trace-description-guide-canopen/4929",
+      "section": "CANopen guide, examples 1 and 2"
+    },
+    "br-x90": {
+      "kind": "community",
+      "url": "https://community.br-automation.com/t/x90-canopen-device-not-able-to-connect-to-can-interface/7769",
+      "section": "X90 software master discussion, Automation Studio 6.3.1.32"
+    },
+    "stw-tools": {
+      "kind": "product",
+      "url": "https://www.stw-technic.com/software-tools",
+      "section": "openSYDE file formats"
+    },
+    "stw-release": {
+      "kind": "release",
+      "url": "https://stwtechnic.freshdesk.com/support/solutions/articles/6000279637-opensyde-v1-78r0",
+      "section": "openSYDE v1.78r0, EDS object index validation"
+    },
+    "codesys-dialog": {
+      "kind": "manual",
+      "url": "https://content.helpme-codesys.com/en/CODESYS%20Development%20System/_cds_cmd_device_repository.html",
+      "section": "Device Repository, Install"
+    },
+    "codesys-api": {
+      "kind": "api",
+      "url": "https://content.helpme-codesys.com/en/ScriptingEngine/ScriptDeviceRepository.html",
+      "section": "import_device, get_all_devices and ScriptRepositorySourceList"
+    }
+  },
+  "targets": {
+    "epec-multitool": {
+      "vendor": "Epec",
+      "tool": "MultiTool Creator",
+      "version": null,
+      "path": "Device configuration / Object Dictionary / selected CAN channel",
+      "rules": [
+        {
+          "id": "EPEC-001", "formats": ["eds", "dcf"], "when": "all",
+          "status": "documented", "sources": ["epec-import"],
+          "note": "Import into a disposable configuration. Existing visible OD and PDO configuration can be overwritten."
+        },
+        {
+          "id": "EPEC-002", "formats": ["eds"], "when": "mapped-array",
+          "status": "documented", "sources": ["epec-mapping"],
+          "note": "Check TPDO and RPDO targets with array conversion enabled and disabled. Also test a separate copy with the Epec marker before the array index.",
+          "setting": "Convert EDS/DCF Array to SingleVariables",
+          "marker": ";@EPEC_MULTITOOL_ARRAYOF_VARIABLES"
+        }
+      ]
+    },
+    "br-software": {
+      "vendor": "B&R",
+      "tool": "Automation Studio",
+      "version": null,
+      "path": "Automation Runtime software CANopen master on a CAN interface / Import fieldbus device",
+      "rules": [
+        {
+          "id": "BR-001", "formats": ["eds", "dcf"], "when": "all",
+          "status": "reported", "sources": ["br-guide"],
+          "note": "Use the fieldbus device importer. Check if the imported slave can be attached to the intended CAN interface."
+        },
+        {
+          "id": "BR-002", "formats": ["eds"], "when": "all",
+          "status": "reported", "sources": ["br-x90"],
+          "note": "For X90 record whether the interface accepts the device after the catalog import. The discussion concerns AS 6.3.1.32."
+        }
+      ]
+    },
+    "br-netx": {
+      "vendor": "B&R",
+      "tool": "Automation Studio",
+      "version": null,
+      "path": "X20IF1041-1 NetX CANopen master / Import DTM device",
+      "rules": [
+        {
+          "id": "BR-003", "formats": ["eds"], "when": "all",
+          "status": "reported", "sources": ["br-guide"],
+          "note": "The example uses a DTM import for an X20IF1043-1 slave. Check attachment to the master separately."
+        },
+        {
+          "id": "BR-004", "formats": ["dcf"], "when": "all",
+          "status": "unknown", "sources": [],
+          "note": "Confirm DCF handling for this specific DTM path before testing."
+        }
+      ]
+    },
+    "stw-opensyde": {
+      "vendor": "STW",
+      "tool": "openSYDE",
+      "version": null,
+      "path": "openSYDE CANopen device description import",
+      "rules": [
+        {
+          "id": "STW-001", "formats": ["eds", "dcf"], "when": "all",
+          "status": "documented", "sources": ["stw-tools"],
+          "note": "Both formats are listed. Record parser diagnostics, imported parameters and mapping order separately."
+        },
+        {
+          "id": "STW-002", "formats": ["eds"], "when": "all",
+          "status": "documented", "sources": ["stw-release"], "version": "1.78r0",
+          "note": "This release mentions a check of EDS object indices. Capture its diagnostics without assuming specific rejection criteria."
+        }
+      ]
+    },
+    "codesys": {
+      "vendor": "CODESYS",
+      "tool": "Development System",
+      "version": null,
+      "path": "Device Repository / CANbus converter",
+      "rules": [
+        {
+          "id": "CDS-001", "formats": ["eds", "dcf"], "when": "all",
+          "status": "documented", "sources": ["codesys-dialog"],
+          "note": "The device installation dialog lists both extensions for CAN devices."
+        },
+        {
+          "id": "CDS-002", "formats": ["eds"], "when": "all",
+          "status": "documented", "sources": ["codesys-api"],
+          "note": "Use the CANbus EDS converter and check the returned device identification in the isolated source."
+        },
+        {
+          "id": "CDS-003", "formats": ["dcf"], "when": "all",
+          "status": "unknown", "sources": [],
+          "note": "The scripting API names EDS for this converter. DCF use through the same GUID is experimental."
+        }
+      ]
+    }
+  }
+}
