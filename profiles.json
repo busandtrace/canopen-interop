@@ -1,0 +1,384 @@
+{
+  "schema": 1,
+  "suite": "canopen-interop",
+  "node": 17,
+  "platform": "Linux",
+  "encoding": "utf-8",
+  "python": "3.12.16",
+  "evidence_schema": 2,
+  "fixtures": {
+    "base.eds": "f2c97d0730430bc376ccae32baee5c042ea72edebb8eb4f7387d4be0b7a23943",
+    "hex.eds": "2c2e67bd88eac8cdefba2cfdddcd8387f4db8e286ae9e47c94556f97c6299f87",
+    "signed.eds": "08be1571bb18b8f30f43e16a18e488ea4587861228217669dcee9ef67bc23ffb",
+    "u24.eds": "d6a2a53556bd0d016575207b1c63cba8eced609ee1a16e0dd7cf8cc76ed0faae",
+    "node.eds": "981b68bd224bc073a2734a9cb8c613e66f71f0e3d80c546fcdb1578d3afee4ad",
+    "pdo.eds": "b02e66902b6f83e6c9845797399dded292210250bb65e5a9298a0c3f85f89a12",
+    "utf8.eds": "3bb52e137611b838b8056bae44c30e14f1001a8befe4cd48d3a628dbe706c517",
+    "bom.eds": "93daa565c1d91db9e0ca128ce37a98c7ede11d97fb16b7b8056232e2b0438d9e",
+    "latin1.eds": "d8afe9b7b5009bf300545be525acbbe22ee66e8f08f0118109fe43601589a3a3",
+    "zero.dcf": "c22a589f31fe48f509c81cfa722808c844b1fd88d252b8f05b23e61e6efa0fd1",
+    "override.dcf": "f6c8e294a3a62ff7c29ed0679afbf4ee821562b1abf98cc181eac7c73a038925",
+    "array.eds": "faf208ef1c19d31c9d27eec328b325eec3eddd809bb8b1dcbcdeaf3427b847d5",
+    "record.eds": "41997e4023749987b0367f0defcade790902af2989b4c4bf5b6cd3cd143415d6",
+    "compact.eds": "36aa262293bbb82fdb277144ab80ba587644ec1a2eb500aefb60088aaccea20f",
+    "tpdo.eds": "0cc4d04473095a2c629c90ea788efba4b1d6dd86ef21e25fdf20259117657703",
+    "rpdo.eds": "2903fed2a2d1337bfb04b30bda09c6fec9dc836d0a609046428ce66176305242",
+    "disabled.eds": "c1634173e25e12925fc12d96df625e2488d945986d33214ebb69a4532479b6c9",
+    "extended.eds": "9d7d62799fd6eae3d9c514f73ff902f402cfd8ace7ce31f23a9cad97188dd5f2",
+    "full-pdo.eds": "ab8f0bb899b25e9dc1d8aa26200496075213fd9f81baaae0e9b700e38311f42c",
+    "remap.dcf": "9c0a4e6f76f3018a134c80c409ae0699176292d26226abed5ca948e683c25891"
+  },
+  "targets": {
+    "python": {
+      "version": "2.4.1",
+      "observations": {
+        "base.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "hex.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "signed.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "u24.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "node.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "pdo.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "utf8.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "bom.eds": {
+          "status": "import-error",
+          "differences": []
+        },
+        "latin1.eds": {
+          "status": "import-error",
+          "differences": []
+        },
+        "zero.dcf": {
+          "status": "match",
+          "differences": []
+        },
+        "override.dcf": {
+          "status": "match",
+          "differences": []
+        },
+        "array.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "record.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "compact.eds": {
+          "status": "different",
+          "differences": [
+            "2000:00.initial"
+          ]
+        },
+        "tpdo.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "rpdo.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "disabled.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "extended.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "full-pdo.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "remap.dcf": {
+          "status": "match",
+          "differences": []
+        }
+      }
+    },
+    "lely": {
+      "version": "2.4.2",
+      "observations": {
+        "base.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "hex.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "signed.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "u24.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "node.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "pdo.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "utf8.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "bom.eds": {
+          "status": "import-error",
+          "differences": []
+        },
+        "latin1.eds": {
+          "status": "import-error",
+          "differences": []
+        },
+        "zero.dcf": {
+          "status": "match",
+          "differences": []
+        },
+        "override.dcf": {
+          "status": "match",
+          "differences": []
+        },
+        "array.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "record.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "compact.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "tpdo.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "rpdo.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "disabled.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "extended.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "full-pdo.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "remap.dcf": {
+          "status": "match",
+          "differences": []
+        }
+      }
+    },
+    "cankit": {
+      "version": "1.8.0",
+      "observations": {
+        "base.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "hex.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "signed.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "u24.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "node.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "pdo.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "utf8.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "bom.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "latin1.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "zero.dcf": {
+          "status": "match",
+          "differences": []
+        },
+        "override.dcf": {
+          "status": "match",
+          "differences": []
+        },
+        "array.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "record.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "compact.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "tpdo.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "rpdo.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "disabled.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "extended.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "full-pdo.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "remap.dcf": {
+          "status": "match",
+          "differences": []
+        }
+      }
+    },
+    "editor": {
+      "version": "4.2.3",
+      "observations": {
+        "base.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "hex.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "signed.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "u24.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "node.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "pdo.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "utf8.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "bom.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "latin1.eds": {
+          "status": "different",
+          "differences": [
+            "2000:00.name"
+          ]
+        },
+        "zero.dcf": {
+          "status": "match",
+          "differences": []
+        },
+        "override.dcf": {
+          "status": "match",
+          "differences": []
+        },
+        "array.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "record.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "compact.eds": {
+          "status": "different",
+          "differences": [
+            "2000:01.name",
+            "2000:01.initial",
+            "2000:01.pdo",
+            "2000:02.name",
+            "2000:02.initial",
+            "2000:02.pdo"
+          ]
+        },
+        "tpdo.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "rpdo.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "disabled.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "extended.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "full-pdo.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "remap.dcf": {
+          "status": "match",
+          "differences": []
+        }
+      }
+    }
+  }
+}

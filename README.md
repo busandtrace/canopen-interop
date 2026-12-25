@@ -2,8 +2,9 @@
 
 How do different importers interpret the same EDS or DCF bytes? This repository
 runs synthetic fixtures through four import paths and records what each one read.
-The first experiment compares object `0x2000:00` at node ID 17. It needs no CAN
-hardware and sends no frames.
+The suite probes scalar values, arrays, records and PDO entries at node ID 17.
+It runs offline and sends no CAN frames. [View the matrix](#observations) or
+[read the target profiles](profiles.json).
 
 | Key | Import path | Version |
 |---|---|---|
@@ -33,7 +34,9 @@ PYTHONUTF8=1 python -m unittest -v
 For exploration run `python interop.py`. The runner fails on infrastructure errors
 or a failed baseline. The regression tests additionally check every expected
 outcome, including known import failures. Review changes in either direction
-when upgrading a dependency.
+when upgrading a dependency. Once reviewed, refresh the checked-in
+`profiles.json` from `results/profiles.json` and update the table below from
+`results/matrix.md`. CI checks both against the current run.
 
 ## Reading the evidence
 
@@ -42,19 +45,38 @@ Each run creates deterministic CRLF files from [base.eds](base.eds) under
 SHA-256 hashes, raw fields, warnings and normalized observations. The
 [workflow](https://github.com/busandtrace/canopen-interop/actions) publishes these together as `interop-evidence`.
 
-A match covers the parameter name, CANopen data type, PDO mapping flag,
-default and optional configured value. Missing and zero are distinct.
-For numeric comparison the runner parses decimal and hexadecimal strings
-and resolves the tested `$NODEID+offset` form. Check the raw values to see
-whether a parser returned an expression or a number. The PDO case tests
-the flag only. The DCF cases retain the default and inspect ParameterValue
-separately. They do not test a configuration download.
+### What is compared
 
-## First observations
+The scalar cases check the name, object type, CANopen data type, mapping flag,
+default and optional configured value at `2000:00`. The structured cases query
+specific subindices, including those an importer creates on demand. The
+`expected` map lists the fields checked for each address. Missing, null and
+zero are distinct. A match means those fields agree after normalization.
 
-Linux with Python UTF-8 mode produced the following results. Each cell covers
-only the fields above. An import error means the tested path could not supply
-the observation. A difference means it returned a different value.
+The runner converts decimal and hexadecimal strings and resolves the tested
+`$NODEID+offset` form. Check the raw values for the original representation.
+The PDO cases inspect communication and mapping objects at `1400/1600` or
+`1800/1A00`, along with the mapped channels. For matching values the runner
+derives the direction, CAN ID, enable bit, frame format, transmission type,
+ordered targets, bit offsets and payload length. The 64-bit case maps four
+16-bit channels. In `remap.dcf` the configured values change the CAN ID from
+`0x191` to `0x321` and reverse two channels. These checks cover dictionary
+contents. They make no claim about live PDO traffic or device downloads.
+
+### Consuming the results
+
+- [profiles.json](profiles.json) is a reviewed Linux UTF-8 snapshot (schema 1).
+  Look up a target by key, check its version and read its observations by fixture.
+  The SHA-256 values identify the inputs. Treat untested combinations as unknown.
+- The artifact's `evidence.json` uses schema 2. Compared with schema 1,
+  `expected`, `raw` and `observed` are now keyed by `INDEX:SUB` in hexadecimal.
+  The `differences` list names changed fields. A missing address ends in
+  `.missing`. The optional `derived_pdo` is computed by this suite.
+- A parser error is recorded as `import-error`. A successful import with a
+  differing field is `different`. Unexpected runner failures are `error` and
+  fail the run. Each profile describes only the tested inputs.
+
+## Observations
 
 | Fixture | python | lely | cankit | editor |
 |---|---|---|---|---|
@@ -69,8 +91,27 @@ the observation. A difference means it returned a different value.
 | latin1.eds | import-error | import-error | match | different |
 | zero.dcf | match | match | match | match |
 | override.dcf | match | match | match | match |
+| array.eds | match | match | match | match |
+| record.eds | match | match | match | match |
+| compact.eds | different | match | match | different |
+| tpdo.eds | match | match | match | match |
+| rpdo.eds | match | match | match | match |
+| disabled.eds | match | match | match | match |
+| extended.eds | match | match | match | match |
+| full-pdo.eds | match | match | match | match |
+| remap.dcf | match | match | match | match |
 
 For UTF-8 with a BOM both Python paths failed to recognize the first section.
 For Latin-1 they raised decoding errors. CANopenEditor returned a replacement
 character instead of the initial Ö in Öldruck. CanKit.Pro reported its
 ISO-8859-1 fallback. These observations are specific to the selected environment.
+
+For `compact.eds`, python-canopen returned no default for subindex zero.
+CANopenEditor generated `Channels01` and `Channels02` instead of the supplied
+names, returned empty defaults and cleared both mapping flags. The explicit
+array preserved all fields tested.
+
+## License
+
+[MIT](LICENSE) © 2026 Dietmar Borgards. Third-party dependencies retain their
+own licenses.
