@@ -31,9 +31,9 @@ class VendorTests(unittest.TestCase):
 
     def test_documentation_does_not_imply_compatibility(self):
         cases = self.plan["cases"]
-        self.assertEqual(len(cases), 20)
+        self.assertEqual(len(cases), 27)
         for case in cases.values():
-            self.assertEqual(len(case["targets"]), 5)
+            self.assertEqual(len(case["targets"]), 8)
             for target in case["targets"].values():
                 self.assertEqual(target["outcome"], "untested")
         targets = cases["remap.dcf"]["targets"]
@@ -43,6 +43,18 @@ class VendorTests(unittest.TestCase):
         self.assertEqual(targets["codesys"]["rules"], ["CDS-001", "CDS-003"])
         self.assertEqual(cases["base.eds"]["targets"]["stw-opensyde"]["rules"],
                          ["STW-001", "STW-002"])
+
+    def test_new_vendor_evidence_boundaries(self):
+        data = vendors.catalog()
+        for key in ("siemens-et200sp", "beckhoff-el6751", "schneider-machine-expert"):
+            eds, other, dcf = data["targets"][key]["rules"]
+            self.assertEqual(self.plan["cases"]["base.eds"]["targets"][key]["rules"],
+                             [eds["id"], other["id"]])
+            self.assertEqual(dcf["status"], "unknown")
+            self.assertEqual(self.plan["cases"]["zero.dcf"]["targets"][key]["rules"], [dcf["id"]])
+        data["targets"]["beckhoff-el6751"]["rules"][0]["status"] = "documented"
+        with self.assertRaises(ValueError):
+            vendors.catalog(data)
 
     def test_marker_only_on_referenced_eds_arrays(self):
         marked = set()
@@ -60,7 +72,7 @@ class VendorTests(unittest.TestCase):
             self.assertEqual(sha256(marked_bytes).hexdigest(), row["variant"]["sha256"])
         self.assertEqual(marked, {"full-pdo.eds", "tpdo.eds", "rpdo.eds", "extended.eds", "disabled.eds"})
 
-    def test_epec_variants_retain_mapping_in_four_reference_importers(self):
+    def test_epec_variants_retain_mapping_in_six_reference_importers(self):
         for name, _, expected in vendors.interop.cases():
             case = self.plan["cases"][name]
             variant = case["targets"]["epec-multitool"].get("variant")
@@ -69,7 +81,7 @@ class VendorTests(unittest.TestCase):
             for tool in vendors.interop.TOOLS:
                 with self.subTest(fixture=name, tool=tool):
                     row = vendors.interop.observe(tool, vendors.OUT / variant["path"], expected)
-                    self.assertEqual(row["status"], "match", row)
+                    self.assertEqual(row["status"], "partial" if tool == "opensyde" else "match", row)
 
     def test_dcf_zero_active_slots(self):
         od = {"1A00:00": dict(initial=1, parameter=0),

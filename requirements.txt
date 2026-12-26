@@ -11,3 +11,7 @@ jsonschema-specifications==2025.9.1
 referencing==0.37.0
 rpds-py==2026.12.2
 typing_extensions==4.16.0
+colorama==0.4.6
+deepdiff==9.3.0
+objdictgen==3.5.5
+orderly-set==5.5.0

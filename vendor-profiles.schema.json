@@ -14,7 +14,7 @@
       "additionalProperties": {
         "type": "object", "required": ["kind", "url", "section"], "additionalProperties": false,
         "properties": {
-          "kind": {"enum": ["manual", "community", "release", "product", "api"]},
+          "kind": {"enum": ["manual", "application-note", "community", "release", "product", "api"]},
           "url": {"type": "string", "pattern": "^https://[^/ ]+/[^ ]+$"},
           "section": {"$ref": "#/$defs/text"}
         }

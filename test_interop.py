@@ -43,7 +43,7 @@ class ImportMatrixTests(unittest.TestCase):
 
     def test_pinned_matrix(self):
         self.assertEqual(self.exit_code, 0)
-        self.assertEqual(len(self.fixtures), 20)
+        self.assertEqual(len(self.fixtures), 27)
         expected = {
             ("bom.eds", "python"): "import-error",
             ("bom.eds", "lely"): "import-error",
@@ -52,13 +52,24 @@ class ImportMatrixTests(unittest.TestCase):
             ("latin1.eds", "editor"): "different",
             ("compact.eds", "python"): "different",
             ("compact.eds", "editor"): "different",
+            ("compact.eds", "opensyde"): "different",
+            ("module.eds", "python"): "partial",
+            ("srdo.eds", "python"): "partial",
+            ("srdo.eds", "editor"): "partial",
+            **{(name, "lely"): "import-error" for name in
+               ("srdo.eds", "module.eds", "visible.eds", "real32.eds")},
+            **{(name, "objdictgen"): "import-error" for name in
+               ("latin1.eds", "compact.eds", "zero.dcf", "override.dcf",
+                "remap.dcf", "srdo.eds", "module.eds")},
         }
         for name, fixture in self.fixtures.items():
             rows = fixture["observations"]
-            self.assertEqual(set(rows), {"python", "lely", "editor", "cankit"})
+            self.assertEqual(set(rows), {"python", "lely", "editor", "cankit", "opensyde", "objdictgen"})
             for tool, row in rows.items():
                 with self.subTest(case=name, parser=tool):
-                    self.assertEqual(row["status"], expected.get((name, tool), "match"), row)
+                    default = "partial" if tool == "opensyde" and name not in (
+                        "domain.eds", "octets.eds", "visible.eds", "real32.eds", "u64.eds") else "match"
+                    self.assertEqual(row["status"], expected.get((name, tool), default), row)
 
     def test_encoding_details(self):
         rows = self.fixtures["latin1.eds"]["observations"]
@@ -86,12 +97,54 @@ class ImportMatrixTests(unittest.TestCase):
         ]:
             for tool, row in self.fixtures[filename]["observations"].items():
                 with self.subTest(case=filename, parser=tool):
+                    if tool == "objdictgen" and filename == "remap.dcf":
+                        self.assertNotIn("derived_pdo", row)
+                        continue
                     slots = [dict(target=f"2000:0{sub}", offset=i * 16, bits=16)
                              for i, sub in enumerate(targets)]
                     self.assertEqual(row["derived_pdo"],
                                      dict(direction=direction, can_id=identifier, enabled=enabled,
                                           extended=extended, transmission_type=255,
                                           bits=16 * len(targets), slots=slots))
+
+    def test_core_boundary(self):
+        rows = self.fixtures["compact.eds"]["observations"]
+        self.assertIn("2000:02.missing", rows["opensyde"]["differences"])
+        row = self.fixtures["latin1.eds"]["observations"]["opensyde"]
+        self.assertEqual(row["unobserved"], ["2000:00.kind"])
+        self.assertEqual(row["raw"]["2000:00"]["name_bytes"], "Öldruck".encode("latin-1").hex())
+
+    def test_extended_readback(self):
+        for tool in interop.TOOLS:
+            self.assertEqual(self.fixtures["octets.eds"]["observations"][tool]["observed"]
+                             ["2000:00"]["initial"], "00a5ff10")
+        for tool in ("cankit", "editor"):
+            row = self.fixtures["module.eds"]["observations"][tool]
+            self.assertEqual(row["observed"]["M1:2100"]["initial"], 250)
+        rows = self.fixtures["srdo.eds"]["observations"]
+        self.assertEqual(rows["cankit"]["observed"]["2000:00"]["inverse"], 0x200100)
+        for tool in ("python", "cankit", "editor", "opensyde"):
+            self.assertEqual(rows[tool]["derived_srdo"], dict(
+                normal="2000:00", inverse="2001:00", bits=16, equal_widths=True, complementary=True))
+
+    def test_malformed_inputs_are_isolated(self):
+        cases = json.loads((interop.OUT / "negative.json").read_text())["fixtures"]
+        rejected = {"missing-index.eds": {"lely", "opensyde"},
+                    "duplicate.eds": {"python", "lely", "objdictgen"},
+                    "bad-type.eds": {"python", "objdictgen"},
+                    "bad-srdo.eds": {"lely", "objdictgen"}}
+        self.assertEqual(set(cases), set(rejected))
+        for name, case in cases.items():
+            self.assertNotIn(name, self.fixtures)
+            self.assertEqual(case["sha256"], hashlib.sha256((interop.OUT / "negative" / name).read_bytes()).hexdigest())
+            for tool in interop.TOOLS:
+                row = case["observations"][tool]
+                expected = "rejected" if tool in rejected[name] else "accepted"
+                if name == "bad-type.eds" and tool == "lely":
+                    expected = "parser-exception"
+                self.assertEqual(row["status"], expected, (name, tool, row))
+                if name == "bad-srdo.eds" and expected == "accepted":
+                    self.assertFalse(row["derived_srdo"]["equal_widths"])
 
     def test_published_profiles_and_readme(self):
         baseline = json.loads((interop.ROOT / "profiles.json").read_text(encoding="utf-8"))

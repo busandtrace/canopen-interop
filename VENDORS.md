@@ -1,7 +1,7 @@
 # Vendor import tests
 
 The [catalog](vendor-profiles.json) tracks research separately from the
-[measured parser profiles](profiles.json). Its five paths are **untested in
+[measured parser profiles](profiles.json). Its eight paths are **untested in
 the vendor tools**. A documented file extension does not establish that
 a particular device, object dictionary or PDO layout imports correctly.
 
@@ -21,7 +21,7 @@ under `vendors/`. The local `results/vendors/` folder contains the following.
 
 - `plan.json` links the reviewed input hashes, rule IDs and sources. Every
   outcome starts as `untested`. Plans and measurements are independent.
-- `inputs/` holds all 20 original synthetic EDS and DCF files.
+- `inputs/` holds all 27 original synthetic EDS and DCF files.
 - `epec-multitool/` holds five optional EDS variants with separate hashes.
   The generator follows the declared mapping count and target subindices.
   A mapping flag alone does not trigger a variant. A disabled PDO still has
@@ -41,6 +41,12 @@ conclusion. All runs must record the actual version, profile and settings.
 | B&R Automation Studio, NetX | [Community guide, example 1](https://community.br-automation.com/t/how-to-trace-description-guide-canopen/4929) | Try the DTM import on X20IF1041-1. The published example uses an X20IF1043-1 slave. DCF handling remains unknown for this path. |
 | STW openSYDE | [File formats](https://www.stw-technic.com/software-tools) and [v1.78r0 release notes](https://stwtechnic.freshdesk.com/support/solutions/articles/6000279637-opensyde-v1-78r0) | Start with base.eds and record.eds, then compact.eds and remap.dcf. Capture index diagnostics and the actual channel order. The release note gives no detailed acceptance criteria. |
 | CODESYS Development System | [Installation dialog](https://content.helpme-codesys.com/en/CODESYS%20Development%20System/_cds_cmd_device_repository.html) and [scripting API](https://content.helpme-codesys.com/en/ScriptingEngine/ScriptDeviceRepository.html) | Verify a baseline EDS before attempting the optional DCF path. |
+| Siemens TIA Portal, ET 200SP CM CAN | [Equipment manual](https://support.industry.siemens.com/cs/attachments/109778981/et200sp_cm_can_manual-en_US_en-US.pdf#page=84) | Import into a new test node. Record CM firmware before reimport. |
+| Beckhoff TwinCAT, EL6751 | [SICK example](https://www.sick.com/media/docs/3/93/193/operating_instructions_ahs_ahm36_canopen_ahs_ahm36_canopen_inox_absolute_encoder_en_im0055193.pdf#page=85) and [PDO settings](https://infosys.beckhoff.com/content/1033/el6751/2519203979.html) | Check the offline dictionary separately from the configured PDOs. |
+| Schneider Electric Machine Expert | [PacDrive example](https://www.nilab.at/dokuwiki/lib/exe/fetch.php?media=integrated_drive_motors%3Aapplication_note_ecostruxure_machineexpert.pdf#page=6) and [M241 guide](https://download.se.com/files?p_Doc_Ref=EIO0000003059&p_File_Name=M241-Programming-Guide-EN-EIO0000003059-11.pdf&p_enDocType=User+guide#page=175) | Check device installation. Apply M241 network budgets only to the matching controller. |
+
+DCF handling remains unknown for these three paths. The openSYDE Core probe
+in the parser matrix measures the library independently of the STW desktop tool.
 
 ### Epec comparison
 

@@ -3,6 +3,36 @@
   "schema": 1,
   "reviewed": "2026-12-25",
   "sources": {
+    "siemens-cm": {
+      "kind": "manual",
+      "url": "https://support.industry.siemens.com/cs/attachments/109778981/et200sp_cm_can_manual-en_US_en-US.pdf#page=84",
+      "section": "ET 200SP CM CAN, section 7.2, CANopen node EDS import"
+    },
+    "siemens-fw": {
+      "kind": "manual",
+      "url": "https://cache.industry.siemens.com/dl/files/981/109778981/att_1017685/v2/et200sp_cm_can_manual-en_US_en-US.pdf?download=true#page=85",
+      "section": "A5E48404255-AD, 01/2023, object dictionary and firmware revisions"
+    },
+    "beckhoff-pdo": {
+      "kind": "manual",
+      "url": "https://infosys.beckhoff.com/content/1033/el6751/2519203979.html",
+      "section": "EL6751, CANopen node and PDO configuration"
+    },
+    "sick-encoder": {
+      "kind": "application-note",
+      "url": "https://www.sick.com/media/docs/3/93/193/operating_instructions_ahs_ahm36_canopen_ahs_ahm36_canopen_inox_absolute_encoder_en_im0055193.pdf#page=85",
+      "section": "SICK AHS/AHM36 CANopen, TwinCAT EL6751 example"
+    },
+    "nilab-drive": {
+      "kind": "application-note",
+      "url": "https://www.nilab.at/dokuwiki/lib/exe/fetch.php?media=integrated_drive_motors%3Aapplication_note_ecostruxure_machineexpert.pdf#page=6",
+      "section": "PacDrive example, Machine Expert V2.1, device repository"
+    },
+    "schneider-m241": {
+      "kind": "manual",
+      "url": "https://download.se.com/files?p_Doc_Ref=EIO0000003059&p_File_Name=M241-Programming-Guide-EN-EIO0000003059-11.pdf&p_enDocType=User+guide#page=175",
+      "section": "M241 programming guide EIO0000003059-11, CANopen Performance limits"
+    },
     "epec-import": {
       "kind": "manual",
       "url": "https://extranet.epec.fi/Public/Manuals/MultiToolWebhelp/ProjectTopics/7_3_Load_EDS_Load_DCF.htm",
@@ -45,6 +75,134 @@
     }
   },
   "targets": {
+    "siemens-et200sp": {
+      "vendor": "Siemens",
+      "tool": "TIA Portal / ET 200SP CM CAN",
+      "version": null,
+      "path": "6ES7137-6EA00-0BA0 / CANopen Manager / CANopen node",
+      "rules": [
+        {
+          "id": "SIE-001",
+          "formats": [
+            "eds"
+          ],
+          "when": "all",
+          "status": "documented",
+          "sources": [
+            "siemens-cm"
+          ],
+          "note": "Import the node EDS. Record the module firmware and compare the resulting object dictionary."
+        },
+        {
+          "id": "SIE-002",
+          "formats": [
+            "eds"
+          ],
+          "when": "all",
+          "status": "documented",
+          "sources": [
+            "siemens-fw"
+          ],
+          "note": "Reimport requires a new node on firmware V1.0. Use a disposable project copy.",
+          "version": "CM CAN V1.0"
+        },
+        {
+          "id": "SIE-003",
+          "formats": [
+            "dcf"
+          ],
+          "when": "all",
+          "status": "unknown",
+          "sources": [],
+          "note": "Verify DCF handling separately for this specific import path."
+        }
+      ]
+    },
+    "beckhoff-el6751": {
+      "vendor": "Beckhoff",
+      "tool": "TwinCAT System Manager / EL6751",
+      "version": null,
+      "path": "CANopen node / Online / Advanced / Offline via EDS file",
+      "rules": [
+        {
+          "id": "BCK-001",
+          "formats": [
+            "eds"
+          ],
+          "when": "all",
+          "status": "reported",
+          "sources": [
+            "sick-encoder"
+          ],
+          "note": "Repeat the SICK encoder example for offline dictionary access. Record whether each section is exposed."
+        },
+        {
+          "id": "BCK-002",
+          "formats": [
+            "eds"
+          ],
+          "when": "all",
+          "status": "documented",
+          "sources": [
+            "beckhoff-pdo"
+          ],
+          "note": "Check PDO directions, lengths and COB-ID adjustment after a node ID change separately from the dictionary import."
+        },
+        {
+          "id": "BCK-003",
+          "formats": [
+            "dcf"
+          ],
+          "when": "all",
+          "status": "unknown",
+          "sources": [],
+          "note": "Verify DCF handling separately for this specific import path."
+        }
+      ]
+    },
+    "schneider-machine-expert": {
+      "vendor": "Schneider Electric",
+      "tool": "EcoStruxure Machine Expert",
+      "version": null,
+      "path": "Device Repository / Install / CANopen",
+      "rules": [
+        {
+          "id": "SCH-001",
+          "formats": [
+            "eds"
+          ],
+          "when": "all",
+          "status": "reported",
+          "sources": [
+            "nilab-drive"
+          ],
+          "note": "The PacDrive example installs a CANopen EDS. Record the target controller and installed device identification.",
+          "version": "2.1"
+        },
+        {
+          "id": "SCH-002",
+          "formats": [
+            "eds"
+          ],
+          "when": "all",
+          "status": "documented",
+          "sources": [
+            "schneider-m241"
+          ],
+          "note": "Only for M241 CANopen Performance networks, check aggregate limits of 63 slaves, 252 RPDOs and 252 TPDOs. These limits apply across the network."
+        },
+        {
+          "id": "SCH-003",
+          "formats": [
+            "dcf"
+          ],
+          "when": "all",
+          "status": "unknown",
+          "sources": [],
+          "note": "Verify DCF handling separately for this specific import path."
+        }
+      ]
+    },
     "epec-multitool": {
       "vendor": "Epec",
       "tool": "MultiTool Creator",

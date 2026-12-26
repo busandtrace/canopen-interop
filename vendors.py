@@ -56,8 +56,8 @@ def catalog(data=None):
             for ref in rule["sources"]:
                 if ref not in data["sources"]:
                     raise ValueError("Unknown source " + ref)
-                if data["sources"][ref]["kind"] == "community" and rule["status"] != "reported":
-                    raise ValueError("Community evidence must be reported")
+                if data["sources"][ref]["kind"] in ("community", "application-note") and rule["status"] != "reported":
+                    raise ValueError("Third-party evidence must be reported")
     return data
 
 

@@ -26,7 +26,14 @@
     "disabled.eds": "c1634173e25e12925fc12d96df625e2488d945986d33214ebb69a4532479b6c9",
     "extended.eds": "9d7d62799fd6eae3d9c514f73ff902f402cfd8ace7ce31f23a9cad97188dd5f2",
     "full-pdo.eds": "ab8f0bb899b25e9dc1d8aa26200496075213fd9f81baaae0e9b700e38311f42c",
-    "remap.dcf": "9c0a4e6f76f3018a134c80c409ae0699176292d26226abed5ca948e683c25891"
+    "remap.dcf": "9c0a4e6f76f3018a134c80c409ae0699176292d26226abed5ca948e683c25891",
+    "srdo.eds": "3df3f1c9ed6f29bc5257847244387a427d42074ee3445237865b100623273d51",
+    "module.eds": "20e8dde5e649341a7e7891fb0a916278362c556f97802170eda07e02d597dc1f",
+    "domain.eds": "42385e3c7f5c5f3ee4cdffaaab0ad3b3dd1ea10444060f95e40e55aa1f924934",
+    "octets.eds": "4b2b8691c899e62f1f73e590ce179d36b0d09eb03d2fc8d80d17ef68062de2de",
+    "visible.eds": "5262ef20aa7d0fee3020a98381b113cb9630da86777e3be418dd3643fdd272ea",
+    "real32.eds": "68b69e34a0e957a8fa2539941f83be6039655c737252d4fd52ef34570fa0f2ff",
+    "u64.eds": "0d81edaea9d6a879d592f6b133ff6a755e061af1d1052c4b0458e78ef08c10d5"
   },
   "targets": {
     "python": {
@@ -111,6 +118,42 @@
           "differences": []
         },
         "remap.dcf": {
+          "status": "match",
+          "differences": []
+        },
+        "srdo.eds": {
+          "status": "partial",
+          "differences": [],
+          "unobserved": [
+            "2000:00.inverse",
+            "2000:00.srdo",
+            "2001:00.srdo"
+          ]
+        },
+        "module.eds": {
+          "status": "partial",
+          "differences": [],
+          "unobserved": [
+            "M1:2100"
+          ]
+        },
+        "domain.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "octets.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "visible.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "real32.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "u64.eds": {
           "status": "match",
           "differences": []
         }
@@ -198,6 +241,34 @@
         "remap.dcf": {
           "status": "match",
           "differences": []
+        },
+        "srdo.eds": {
+          "status": "import-error",
+          "differences": []
+        },
+        "module.eds": {
+          "status": "import-error",
+          "differences": []
+        },
+        "domain.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "octets.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "visible.eds": {
+          "status": "import-error",
+          "differences": []
+        },
+        "real32.eds": {
+          "status": "import-error",
+          "differences": []
+        },
+        "u64.eds": {
+          "status": "match",
+          "differences": []
         }
       }
     },
@@ -281,6 +352,34 @@
           "differences": []
         },
         "remap.dcf": {
+          "status": "match",
+          "differences": []
+        },
+        "srdo.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "module.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "domain.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "octets.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "visible.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "real32.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "u64.eds": {
           "status": "match",
           "differences": []
         }
@@ -375,6 +474,396 @@
           "differences": []
         },
         "remap.dcf": {
+          "status": "match",
+          "differences": []
+        },
+        "srdo.eds": {
+          "status": "partial",
+          "differences": [],
+          "unobserved": [
+            "2000:00.inverse",
+            "2000:00.srdo",
+            "2001:00.srdo"
+          ]
+        },
+        "module.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "domain.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "octets.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "visible.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "real32.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "u64.eds": {
+          "status": "match",
+          "differences": []
+        }
+      }
+    },
+    "opensyde": {
+      "version": "7bf726228cb07ddbae67ae53a5361f8bfc26412d",
+      "observations": {
+        "base.eds": {
+          "status": "partial",
+          "differences": [],
+          "unobserved": [
+            "2000:00.kind"
+          ]
+        },
+        "hex.eds": {
+          "status": "partial",
+          "differences": [],
+          "unobserved": [
+            "2000:00.kind"
+          ]
+        },
+        "signed.eds": {
+          "status": "partial",
+          "differences": [],
+          "unobserved": [
+            "2000:00.kind"
+          ]
+        },
+        "u24.eds": {
+          "status": "partial",
+          "differences": [],
+          "unobserved": [
+            "2000:00.kind"
+          ]
+        },
+        "node.eds": {
+          "status": "partial",
+          "differences": [],
+          "unobserved": [
+            "2000:00.kind"
+          ]
+        },
+        "pdo.eds": {
+          "status": "partial",
+          "differences": [],
+          "unobserved": [
+            "2000:00.kind"
+          ]
+        },
+        "utf8.eds": {
+          "status": "partial",
+          "differences": [],
+          "unobserved": [
+            "2000:00.kind"
+          ]
+        },
+        "bom.eds": {
+          "status": "partial",
+          "differences": [],
+          "unobserved": [
+            "2000:00.kind"
+          ]
+        },
+        "latin1.eds": {
+          "status": "partial",
+          "differences": [],
+          "unobserved": [
+            "2000:00.kind"
+          ]
+        },
+        "zero.dcf": {
+          "status": "partial",
+          "differences": [],
+          "unobserved": [
+            "2000:00.kind"
+          ]
+        },
+        "override.dcf": {
+          "status": "partial",
+          "differences": [],
+          "unobserved": [
+            "2000:00.kind"
+          ]
+        },
+        "array.eds": {
+          "status": "partial",
+          "differences": [],
+          "unobserved": [
+            "2000:00.kind",
+            "2000:01.kind",
+            "2000:02.kind"
+          ]
+        },
+        "record.eds": {
+          "status": "partial",
+          "differences": [],
+          "unobserved": [
+            "2000:00.kind",
+            "2000:01.kind",
+            "2000:02.kind"
+          ]
+        },
+        "compact.eds": {
+          "status": "different",
+          "differences": [
+            "2000:00.type",
+            "2000:00.initial",
+            "2000:01.missing",
+            "2000:02.missing"
+          ],
+          "unobserved": [
+            "2000:00.kind",
+            "2000:01.kind",
+            "2000:02.kind"
+          ]
+        },
+        "tpdo.eds": {
+          "status": "partial",
+          "differences": [],
+          "unobserved": [
+            "1800:00.kind",
+            "1800:01.kind",
+            "1800:02.kind",
+            "1A00:00.kind",
+            "1A00:01.kind",
+            "1A00:02.kind",
+            "2000:00.kind",
+            "2000:01.kind",
+            "2000:02.kind"
+          ]
+        },
+        "rpdo.eds": {
+          "status": "partial",
+          "differences": [],
+          "unobserved": [
+            "1400:00.kind",
+            "1400:01.kind",
+            "1400:02.kind",
+            "1600:00.kind",
+            "1600:01.kind",
+            "1600:02.kind",
+            "2000:00.kind",
+            "2000:01.kind",
+            "2000:02.kind"
+          ]
+        },
+        "disabled.eds": {
+          "status": "partial",
+          "differences": [],
+          "unobserved": [
+            "1800:00.kind",
+            "1800:01.kind",
+            "1800:02.kind",
+            "1A00:00.kind",
+            "1A00:01.kind",
+            "1A00:02.kind",
+            "2000:00.kind",
+            "2000:01.kind",
+            "2000:02.kind"
+          ]
+        },
+        "extended.eds": {
+          "status": "partial",
+          "differences": [],
+          "unobserved": [
+            "1800:00.kind",
+            "1800:01.kind",
+            "1800:02.kind",
+            "1A00:00.kind",
+            "1A00:01.kind",
+            "1A00:02.kind",
+            "2000:00.kind",
+            "2000:01.kind",
+            "2000:02.kind"
+          ]
+        },
+        "full-pdo.eds": {
+          "status": "partial",
+          "differences": [],
+          "unobserved": [
+            "1800:00.kind",
+            "1800:01.kind",
+            "1800:02.kind",
+            "1A00:00.kind",
+            "1A00:01.kind",
+            "1A00:02.kind",
+            "1A00:03.kind",
+            "1A00:04.kind",
+            "2000:00.kind",
+            "2000:01.kind",
+            "2000:02.kind",
+            "2000:03.kind",
+            "2000:04.kind"
+          ]
+        },
+        "remap.dcf": {
+          "status": "partial",
+          "differences": [],
+          "unobserved": [
+            "1800:00.kind",
+            "1800:01.kind",
+            "1800:02.kind",
+            "1A00:00.kind",
+            "1A00:01.kind",
+            "1A00:02.kind",
+            "2000:00.kind",
+            "2000:01.kind",
+            "2000:02.kind"
+          ]
+        },
+        "srdo.eds": {
+          "status": "partial",
+          "differences": [],
+          "unobserved": [
+            "2000:00.inverse",
+            "2000:00.srdo",
+            "2001:00.srdo"
+          ]
+        },
+        "module.eds": {
+          "status": "partial",
+          "differences": [],
+          "unobserved": [
+            "M1:2100"
+          ]
+        },
+        "domain.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "octets.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "visible.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "real32.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "u64.eds": {
+          "status": "match",
+          "differences": []
+        }
+      }
+    },
+    "objdictgen": {
+      "version": "3.5.5",
+      "observations": {
+        "base.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "hex.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "signed.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "u24.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "node.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "pdo.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "utf8.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "bom.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "latin1.eds": {
+          "status": "import-error",
+          "differences": []
+        },
+        "zero.dcf": {
+          "status": "import-error",
+          "differences": []
+        },
+        "override.dcf": {
+          "status": "import-error",
+          "differences": []
+        },
+        "array.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "record.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "compact.eds": {
+          "status": "import-error",
+          "differences": []
+        },
+        "tpdo.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "rpdo.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "disabled.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "extended.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "full-pdo.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "remap.dcf": {
+          "status": "import-error",
+          "differences": []
+        },
+        "srdo.eds": {
+          "status": "import-error",
+          "differences": []
+        },
+        "module.eds": {
+          "status": "import-error",
+          "differences": []
+        },
+        "domain.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "octets.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "visible.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "real32.eds": {
+          "status": "match",
+          "differences": []
+        },
+        "u64.eds": {
           "status": "match",
           "differences": []
         }
